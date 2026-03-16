@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>BullsEye Invest — Indian Stock Market Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#D4A017;--gold-light:#F5C842;--gold-dark:#9B7512;
+  --green:#10B981;--red:#EF4444;--navy:#0D1B2A;--navy2:#1A2E45;
+  --navy3:#243B55;--accent:#F5C842;--white:#FFFFFF;--gray:#E8E8E8;
+  --text:#FFFFFF;--text2:#B8C8D8;--text3:#7A90A4;--card:#1A2E45;--card2:#243B55;
+  --border:rgba(212,160,23,0.25);--radius:12px;--shadow:0 4px 24px rgba(0,0,0,0.4);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--text);min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Syne',sans-serif}
+.hidden{display:none!important}
+.app{display:flex;flex-direction:column;min-height:100vh}
+
+/* ===== NAVBAR ===== */
+.navbar{background:rgba(13,27,42,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--gold-light)}
+.logo span{color:#fff;font-weight:400}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn{font-family:'DM Sans',sans-serif;border:none;cursor:pointer;border-radius:8px;font-size:14px;font-weight:500;transition:all 0.2s}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text2);padding:8px 16px}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);padding:9px 20px;font-weight:600}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(212,160,23,0.4)}
+.btn-outline-gold{background:transparent;border:1.5px solid var(--gold);color:var(--gold);padding:8px 18px}
+.btn-outline-gold:hover{background:var(--gold);color:var(--navy)}
+.btn-danger{background:#EF4444;color:#fff;padding:8px 16px}
+.btn-danger:hover{background:#DC2626}
+.badge{font-size:11px;padding:3px 8px;border-radius:20px;font-weight:600}
+.badge-gold{background:rgba(212,160,23,0.2);color:var(--gold-light)}
+.badge-green{background:rgba(16,185,129,0.2);color:#34D399}
+.badge-red{background:rgba(239,68,68,0.15);color:#FCA5A5}
+
+/* ===== PAGES ===== */
+.page{padding:32px 24px;max-width:1100px;margin:0 auto;width:100%}
+
+/* ===== LANDING ===== */
+.hero{text-align:center;padding:60px 24px 40px}
+.hero-tag{display:inline-block;background:rgba(212,160,23,0.12);border:1px solid var(--border);color:var(--gold-light);padding:6px 16px;border-radius:20px;font-size:13px;margin-bottom:20px}
+.hero h1{font-size:clamp(32px,6vw,58px);font-weight:800;line-height:1.15;margin-bottom:16px}
+.hero h1 span{background:linear-gradient(90deg,#D4A017,#F5C842);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--text2);font-size:17px;max-width:560px;margin:0 auto 32px;line-height:1.7}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:40px 0}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:var(--gold-light)}
+.stat-label{color:var(--text3);font-size:13px;margin-top:4px}
+.section-title{font-size:26px;font-weight:700;margin-bottom:8px}
+.section-sub{color:var(--text2);margin-bottom:28px;font-size:15px}
+
+/* ===== PLAN CARDS ===== */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin:20px 0}
+.plan-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:28px;position:relative;transition:all 0.25s}
+.plan-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 32px rgba(212,160,23,0.15)}
+.plan-card.featured{border-color:var(--gold);background:linear-gradient(145deg,var(--card),var(--card2))}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#D4A017,#F5C842);color:var(--navy);padding:4px 16px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+.plan-name{font-size:18px;font-weight:700;margin-bottom:4px}
+.plan-price{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;color:var(--gold-light);margin:12px 0 4px}
+.plan-price sup{font-size:18px;vertical-align:super}
+.plan-period{color:var(--text3);font-size:13px;margin-bottom:20px}
+.plan-features{list-style:none;margin-bottom:24px}
+.plan-features li{padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:14px;color:var(--text2);display:flex;align-items:center;gap:8px}
+.plan-features li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0}
+.plan-returns{background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:20px}
+.plan-returns strong{color:#34D399}
+
+/* ===== FORMS ===== */
+.form-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;max-width:480px;margin:0 auto}
+.form-title{font-size:22px;font-weight:700;margin-bottom:4px}
+.form-sub{color:var(--text3);font-size:14px;margin-bottom:24px}
+.form-group{margin-bottom:18px}
+.form-label{display:block;font-size:13px;color:var(--text2);margin-bottom:7px;font-weight:500}
+.form-input{width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:11px 14px;color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:border 0.2s}
+.form-input:focus{border-color:var(--gold);background:rgba(255,255,255,0.08)}
+.form-input::placeholder{color:var(--text3)}
+select.form-input option{background:var(--navy2);color:var(--text)}
+.form-link{color:var(--gold);cursor:pointer;font-size:13px;text-decoration:none}
+.form-link:hover{text-decoration:underline}
+.error-msg{color:#FCA5A5;font-size:13px;margin-top:6px}
+.success-msg{color:#34D399;font-size:13px;margin-top:6px;background:rgba(16,185,129,0.1);padding:10px 14px;border-radius:8px;border:1px solid rgba(16,185,129,0.2)}
+
+/* ===== DASHBOARD ===== */
+.dash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap;gap:12px}
+.dash-title{font-size:24px;font-weight:700}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:28px}
+.metric-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.metric-label{color:var(--text3);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+.metric-value{font-family:'Syne',sans-serif;font-size:22px;font-weight:700}
+.metric-change{font-size:12px;margin-top:4px}
+.metric-change.up{color:#34D399}
+.metric-change.down{color:#FCA5A5}
+.section-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:20px}
+.section-card-title{font-size:15px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.portfolio-table{width:100%;border-collapse:collapse;font-size:13px}
+.portfolio-table th{text-align:left;padding:8px 10px;color:var(--text3);font-weight:500;border-bottom:1px solid var(--border)}
+.portfolio-table td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.04)}
+.portfolio-table tr:last-child td{border-bottom:none}
+.portfolio-table tr:hover td{background:rgba(255,255,255,0.03)}
+.up-cell{color:#34D399}
+.down-cell{color:#FCA5A5}
+
+/* ===== PAYMENT ===== */
+.payment-container{max-width:520px;margin:0 auto}
+.plan-summary{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:22px}
+.plan-summary-row{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;border-bottom:1px solid rgba(255,255,255,0.05)}
+.plan-summary-row:last-child{border-bottom:none;font-weight:600;color:var(--gold-light);font-size:15px;margin-top:4px}
+.payment-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.pay-method{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:12px;cursor:pointer;text-align:center;transition:all 0.2s;font-size:13px;color:var(--text2)}
+.pay-method:hover,.pay-method.active{border-color:var(--gold);color:var(--gold-light)}
+.pay-method-icon{font-size:22px;margin-bottom:4px}
+.upi-input{display:flex;gap:8px}
+.processing{text-align:center;padding:40px}
+.spinner{width:48px;height:48px;border:3px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin 0.9s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.success-screen{text-align:center;padding:32px}
+.success-icon{width:64px;height:64px;background:rgba(16,185,129,0.15);border:2px solid #34D399;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 16px}
+
+/* ===== ADMIN ===== */
+.admin-tabs{display:flex;gap:4px;background:var(--card);border-radius:10px;padding:4px;margin-bottom:24px;overflow-x:auto}
+.admin-tab{padding:9px 18px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;color:var(--text2);white-space:nowrap;transition:all 0.2s;background:none;border:none}
+.admin-tab.active{background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:var(--navy);font-weight:600}
+.admin-tab:hover:not(.active){color:var(--text)}
+.user-row{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card2);border-radius:10px;margin-bottom:8px;flex-wrap:wrap}
+.user-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:var(--navy);flex-shrink:0}
+.user-info{flex:1;min-width:120px}
+.user-name{font-weight:600;font-size:14px}
+.user-email{color:var(--text3);font-size:12px}
+.user-stats{display:flex;gap:16px;flex-wrap:wrap}
+.user-stat{text-align:center}
+.user-stat-val{font-weight:600;font-size:14px}
+.user-stat-lbl{color:var(--text3);font-size:11px}
+.ticker-bar{background:var(--navy2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:8px 0;overflow:hidden;margin-bottom:0}
+.ticker-inner{display:flex;gap:32px;animation:ticker 22s linear infinite;width:max-content}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{display:flex;gap:6px;font-size:13px;align-items:center;white-space:nowrap}
+.ticker-name{color:var(--text2);font-weight:500}
+.portfolio-donut-wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.donut-legend{flex:1;min-width:140px}
+.donut-legend-item{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px}
+.donut-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.notification{position:fixed;bottom:24px;right:24px;background:var(--card2);border:1px solid var(--gold);border-radius:12px;padding:14px 18px;font-size:14px;z-index:999;transform:translateY(100px);opacity:0;transition:all 0.3s;max-width:300px}
+.notification.show{transform:translateY(0);opacity:1}
+.tab-bar{display:flex;border-bottom:1px solid var(--border);margin-bottom:24px;gap:0;overflow-x:auto}
+.tab-btn{padding:10px 20px;cursor:pointer;font-size:14px;font-weight:500;color:var(--text3);border-bottom:2px solid transparent;white-space:nowrap;background:none;border-left:none;border-right:none;border-top:none;transition:all 0.2s}
+.tab-btn.active{color:var(--gold-light);border-bottom-color:var(--gold)}
+.tab-btn:hover:not(.active){color:var(--text)}
+.invest-now-btn{width:100%;background:linear-gradient(135deg,var(--gold-dark),var(--gold-light));color:var(--navy);font-family:'Syne',sans-serif;font-size:15px;font-weight:700;border:none;border-radius:10px;padding:14px;cursor:pointer;transition:all 0.2s;letter-spacing:0.3px}
+.invest-now-btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(212,160,23,0.35)}
+@media(max-width:600px){.plans{grid-template-columns:1fr}.hero{padding:40px 16px 24px}.page{padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">Bulls<span>Eye</span> <span style="color:var(--gold)">Invest</span></div>
+  <div class="nav-actions" id="nav-actions">
+    <button class="btn btn-ghost" onclick="showPage('login')">Login</button>
+    <button class="btn btn-gold" onclick="showPage('signup')">Get Started</button>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-inner" id="ticker"></div>
+</div>
+
+<!-- ======= LANDING PAGE ======= -->
+<div id="pg-landing" class="page">
+  <div class="hero">
+    <div class="hero-tag">🇮🇳 India's Smartest Investment Platform</div>
+    <h1>Grow Your Wealth with<br/><span>Indian Stock Markets</span></h1>
+    <p>Start investing in top Indian stocks, ETFs and mutual funds — starting at just ₹99/month. Powered by AI-driven portfolio management.</p>
+    <div class="hero-btns">
+      <button class="btn btn-gold" style="font-size:15px;padding:12px 28px" onclick="showPage('signup')">Start with ₹99</button>
+      <button class="btn btn-ghost" style="padding:12px 24px" onclick="showPage('plans')">View Plans</button>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num">₹2.4Cr+</div><div class="stat-label">Total AUM Managed</div></div>
+    <div class="stat-card"><div class="stat-num">12,800+</div><div class="stat-label">Active Investors</div></div>
+    <div class="stat-card"><div class="stat-num">18.4%</div><div class="stat-label">Avg Annual Return</div></div>
+    <div class="stat-card"><div class="stat-num">SEBI</div><div class="stat-label">Registered & Regulated</div></div>
+  </div>
+  <h2 class="section-title" style="text-align:center;margin-top:20px">Choose Your Portfolio Plan</h2>
+  <p class="section-sub" style="text-align:center">Three powerful plans designed for every investor</p>
+  <div class="plans" id="landing-plans"></div>
+</div>
+
+<!-- ======= PLANS PAGE ======= -->
+<div id="pg-plans" class="page hidden">
+  <div class="dash-header">
+    <div><h2 class="section-title">Investment Plans</h2><p class="section-sub">Pick the plan that matches your goals</p></div>
+    <button class="btn btn-ghost" onclick="goBack()">← Back</button>
+  </div>
+  <div class="plans" id="full-plans"></div>
+</div>
+
+<!-- ======= LOGIN ======= -->
+<div id="pg-login" class="page hidden">
+  <button class="btn btn-ghost" onclick="goBack()" style="margin-bottom:20px">← Back</button>
+  <div class="form-card">
+    <div class="form-title">Welcome Back</div>
+    <div class="form-sub">Login to your BullsEye Invest account</div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input class="form-input" type="email" id="login-email" placeholder="you@example.com"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" type="password" id="login-pass" placeholder="Enter password"/>
+    </div>
+    <div id="login-error" class="error-msg hidden"></div>
+    <div style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:center">
+      <a class="form-link" onclick="showPage('signup')">New user? Sign up</a>
+      <a class="form-link" onclick="showAdminLogin()">Admin Login</a>
+    </div>
+    <button class="invest-now-btn" onclick="doLogin()">Login →</button>
+    <div style="text-align:center;margin-top:16px;font-size:13px;color:var(--text3)">Demo: user@demo.com / demo123</div>
+  </div>
+</div>
+
+<!-- ======= SIGNUP ======= -->
+<div id="pg-signup" class="page hidden">
+  <button class="btn btn-ghost" onclick="goBack()" style="margin-bottom:20px">← Back</button>
+  <div class="form-card">
+    <div class="form-title">Create Account</div>
+    <div class="form-sub">Join thousands of smart Indian investors</div>
+    <div class="form-group">
+      <label class="form-label">Full Name</label>
+      <input class="form-input" type="text" id="reg-name" placeholder="Rahul Sharma"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Mobile Number</label>
+      <input class="form-input" type="tel" id="reg-phone" placeholder="+91 98765 43210"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input class="form-input" type="email" id="reg-email" placeholder="you@example.com"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" type="password" id="reg-pass" placeholder="Create password"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Select Plan</label>
+      <select class="form-input" id="reg-plan">
+        <option value="starter">Starter — ₹99/month</option>
+        <option value="growth" selected>Growth — ₹199/month</option>
+        <option value="elite">Elite — ₹499/month</option>
+      </select>
+    </div>
+    <div id="reg-error" class="error-msg hidden"></div>
+    <button class="invest-now-btn" onclick="doRegister()">Create Account & Invest →</button>
+    <div style="text-align:center;margin-top:14px;font-size:13px;color:var(--text3)">Already have account? <a class="form-link" onclick="showPage('login')">Login</a></div>
+  </div>
+</div>
+
+<!-- ======= PAYMENT GATEWAY ======= -->
+<div id="pg-payment" class="page hidden">
+  <button class="btn btn-ghost" onclick="goBack()" style="margin-bottom:20px">← Back</button>
+  <div class="payment-container">
+    <h2 class="section-title" style="margin-bottom:4px">Secure Payment</h2>
+    <p style="color:var(--text3);font-size:14px;margin-bottom:22px">🔒 256-bit encrypted | SEBI compliant</p>
+    <div class="plan-summary" id="payment-summary"></div>
+    <div class="form-card" style="max-width:100%">
+      <div class="form-label" style="margin-bottom:12px">Select Payment Method</div>
+      <div class="payment-methods">
+        <div class="pay-method active" id="pm-upi" onclick="selectPayMethod('upi')">
+          <div class="pay-method-icon">⚡</div>UPI
+        </div>
+        <div class="pay-method" id="pm-card" onclick="selectPayMethod('card')">
+          <div class="pay-method-icon">💳</div>Debit/Credit Card
+        </div>
+        <div class="pay-method" id="pm-netbank" onclick="selectPayMethod('netbank')">
+          <div class="pay-method-icon">🏦</div>Net Banking
+        </div>
+        <div class="pay-method" id="pm-wallet" onclick="selectPayMethod('wallet')">
+          <div class="pay-method-icon">👛</div>Wallet
+        </div>
+      </div>
+      <div id="pay-upi-section">
+        <div class="form-group">
+          <label class="form-label">UPI ID</label>
+          <div class="upi-input">
+            <input class="form-input" id="upi-id" placeholder="yourname@upi"/>
+            <button class="btn btn-outline-gold" style="white-space:nowrap" onclick="verifyUPI()">Verify</button>
+          </div>
+          <div id="upi-verified" class="hidden" style="color:#34D399;font-size:13px;margin-top:6px">✓ UPI ID verified</div>
+        </div>
+      </div>
+      <div id="pay-card-section" class="hidden">
+        <div class="form-group">
+          <label class="form-label">Card Number</label>
+          <input class="form-input" id="card-num" placeholder="4111 1111 1111 1111" maxlength="19" oninput="formatCard(this)"/>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="form-group">
+            <label class="form-label">Expiry</label>
+            <input class="form-input" placeholder="MM/YY" maxlength="5"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">CVV</label>
+            <input class="form-input" type="password" placeholder="***" maxlength="3"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Name on Card</label>
+          <input class="form-input" placeholder="RAHUL SHARMA"/>
+        </div>
+      </div>
+      <div id="pay-netbank-section" class="hidden">
+        <div class="form-group">
+          <label class="form-label">Select Bank</label>
+          <select class="form-input">
+            <option>SBI — State Bank of India</option>
+            <option>HDFC Bank</option>
+            <option>ICICI Bank</option>
+            <option>Axis Bank</option>
+            <option>Kotak Mahindra Bank</option>
+            <option>Punjab National Bank</option>
+            <option>Bank of Baroda</option>
+          </select>
+        </div>
+      </div>
+      <div id="pay-wallet-section" class="hidden">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="pay-method active"><div class="pay-method-icon">📱</div>Paytm</div>
+          <div class="pay-method"><div class="pay-method-icon">🟢</div>PhonePe</div>
+          <div class="pay-method"><div class="pay-method-icon">🔵</div>Google Pay</div>
+          <div class="pay-method"><div class="pay-method-icon">🟠</div>Amazon Pay</div>
+        </div>
+      </div>
+      <div id="pay-error" class="error-msg hidden"></div>
+      <div style="height:16px"></div>
+      <button class="invest-now-btn" id="pay-btn" onclick="processPayment()">Pay ₹<span id="pay-amount">199</span> Securely →</button>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:14px;flex-wrap:wrap">
+        <span style="color:var(--text3);font-size:12px">🔒 RBI Compliant</span>
+        <span style="color:var(--text3);font-size:12px">✅ Razorpay Secured</span>
+        <span style="color:var(--text3);font-size:12px">🏛 SEBI Registered</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= PAYMENT PROCESSING ======= -->
+<div id="pg-processing" class="page hidden">
+  <div class="processing">
+    <div class="spinner"></div>
+    <h3 style="margin-bottom:8px">Processing Payment...</h3>
+    <p style="color:var(--text3);font-size:14px">Please do not close or refresh this page</p>
+    <p style="color:var(--text3);font-size:13px;margin-top:8px" id="proc-plan-name"></p>
+  </div>
+</div>
+
+<!-- ======= PAYMENT SUCCESS ======= -->
+<div id="pg-pay-success" class="page hidden">
+  <div class="success-screen">
+    <div class="success-icon">✓</div>
+    <h2 style="color:#34D399;margin-bottom:8px">Payment Successful!</h2>
+    <p style="color:var(--text2);margin-bottom:6px">Transaction ID: <strong id="txn-id"></strong></p>
+    <p style="color:var(--text2);font-size:14px;margin-bottom:24px">Your portfolio has been activated. Welcome to BullsEye Invest!</p>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;max-width:340px;margin:0 auto 24px;text-align:left" id="success-details"></div>
+    <button class="btn btn-gold" style="padding:12px 28px;font-size:15px" onclick="showPage('dashboard')">Go to Dashboard →</button>
+  </div>
+</div>
+
+<!-- ======= USER DASHBOARD ======= -->
+<div id="pg-dashboard" class="page hidden">
+  <div class="dash-header">
+    <div>
+      <div class="dash-title" id="dash-greeting">Welcome Back, Investor!</div>
+      <p style="color:var(--text3);font-size:14px" id="dash-plan-badge"></p>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button class="btn btn-outline-gold" onclick="showPage('payment')">+ Invest More</button>
+      <button class="btn btn-danger" onclick="doLogout()">Logout</button>
+    </div>
+  </div>
+  <div class="dash-grid" id="dash-metrics"></div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchDashTab(this,'portfolio')">Portfolio</button>
+    <button class="tab-btn" onclick="switchDashTab(this,'holdings')">Holdings</button>
+    <button class="tab-btn" onclick="switchDashTab(this,'transactions')">Transactions</button>
+  </div>
+  <div id="dash-tab-portfolio">
+    <div class="section-card">
+      <div class="section-card-title">📊 Portfolio Allocation</div>
+      <div class="portfolio-donut-wrap">
+        <canvas id="donut-chart" width="160" height="160"></canvas>
+        <div class="donut-legend" id="donut-legend"></div>
+      </div>
+    </div>
+    <div class="section-card">
+      <div class="section-card-title">📈 6-Month Performance</div>
+      <canvas id="perf-chart" height="90"></canvas>
+    </div>
+  </div>
+  <div id="dash-tab-holdings" class="hidden">
+    <div class="section-card">
+      <div class="section-card-title">🏦 Your Stock Holdings</div>
+      <div style="overflow-x:auto">
+        <table class="portfolio-table" id="holdings-table">
+          <thead><tr><th>Stock</th><th>Sector</th><th>Units</th><th>Buy Price</th><th>LTP</th><th>P&L</th><th>Return</th></tr></thead>
+          <tbody id="holdings-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div id="dash-tab-transactions" class="hidden">
+    <div class="section-card">
+      <div class="section-card-title">💸 Transaction History</div>
+      <div id="txn-history"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= ADMIN LOGIN ======= -->
+<div id="pg-admin-login" class="page hidden">
+  <button class="btn btn-ghost" onclick="goBack()" style="margin-bottom:20px">← Back</button>
+  <div class="form-card">
+    <div class="form-title">Admin Portal</div>
+    <div class="form-sub">BullsEye Invest — Restricted Access</div>
+    <div class="form-group">
+      <label class="form-label">Admin Email</label>
+      <input class="form-input" type="email" id="admin-email" placeholder="admin@bullseye.in"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Admin Password</label>
+      <input class="form-input" type="password" id="admin-pass" placeholder="Admin password"/>
+    </div>
+    <div id="admin-error" class="error-msg hidden"></div>
+    <button class="invest-now-btn" style="margin-top:8px" onclick="doAdminLogin()">Access Admin Panel →</button>
+    <div style="text-align:center;margin-top:16px;font-size:13px;color:var(--text3)">Demo: admin@bullseye.in / admin123</div>
+  </div>
+</div>
+
+<!-- ======= ADMIN DASHBOARD ======= -->
+<div id="pg-admin" class="page hidden">
+  <div class="dash-header">
+    <div>
+      <div class="dash-title">Admin Dashboard</div>
+      <p style="color:var(--text3);font-size:14px">BullsEye Invest — Operator Panel</p>
+    </div>
+    <button class="btn btn-danger" onclick="doLogout()">Logout</button>
+  </div>
+  <div class="dash-grid">
+    <div class="metric-card"><div class="metric-label">Total Users</div><div class="metric-value" id="adm-users">0</div></div>
+    <div class="metric-card"><div class="metric-label">Monthly Revenue</div><div class="metric-value" id="adm-rev">₹0</div></div>
+    <div class="metric-card"><div class="metric-label">Active Plans</div><div class="metric-value" id="adm-plans">0</div></div>
+    <div class="metric-card"><div class="metric-label">Total Invested</div><div class="metric-value" id="adm-invested">₹0</div></div>
+  </div>
+  <div class="admin-tabs">
+    <button class="admin-tab active" onclick="switchAdminTab(this,'users')">Users</button>
+    <button class="admin-tab" onclick="switchAdminTab(this,'plans')">Plan Analytics</button>
+    <button class="admin-tab" onclick="switchAdminTab(this,'txns')">Transactions</button>
+    <button class="admin-tab" onclick="switchAdminTab(this,'settings')">Settings</button>
+  </div>
+  <div id="adm-tab-users">
+    <div class="section-card">
+      <div class="section-card-title">👥 Registered Users</div>
+      <div id="admin-users-list"></div>
+    </div>
+  </div>
+  <div id="adm-tab-plans" class="hidden">
+    <div class="section-card">
+      <div class="section-card-title">📋 Plan Distribution</div>
+      <canvas id="admin-plan-chart" height="80"></canvas>
+    </div>
+  </div>
+  <div id="adm-tab-txns" class="hidden">
+    <div class="section-card">
+      <div class="section-card-title">💳 All Transactions</div>
+      <div id="admin-txns-list"></div>
+    </div>
+  </div>
+  <div id="adm-tab-settings" class="hidden">
+    <div class="section-card">
+      <div class="section-card-title">⚙️ Platform Settings</div>
+      <div style="display:grid;gap:14px">
+        <div class="form-group"><label class="form-label">Starter Plan Price (₹)</label><input class="form-input" value="99" style="max-width:200px"/></div>
+        <div class="form-group"><label class="form-label">Growth Plan Price (₹)</label><input class="form-input" value="199" style="max-width:200px"/></div>
+        <div class="form-group"><label class="form-label">Elite Plan Price (₹)</label><input class="form-input" value="499" style="max-width:200px"/></div>
+        <button class="btn btn-gold" style="max-width:200px" onclick="showNotif('Settings saved successfully!')">Save Settings</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end app -->
+<div class="notification" id="notif"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+const PLANS = {
+  starter: {
+    id:'starter', name:'Starter', price:99, featured:false,
+    returns:'8–12% p.a. estimated', min:99,
+    features:['5 curated Indian stocks','Monthly rebalancing','Basic analytics dashboard','Email support','NSE/BSE blue-chip stocks','Risk: Conservative'],
+    stocks:['RELIANCE','TCS','HDFCBANK','INFY','ICICIBANK'],
+    allocation:{'Large Cap':60,'Mid Cap':25,'Cash':15}
+  },
+  growth: {
+    id:'growth', name:'Growth', price:199, featured:true,
+    returns:'14–18% p.a. estimated', min:199,
+    features:['15 diversified stocks','Weekly rebalancing','Advanced charts & analytics','Priority support','Sectoral diversification','SIP automation','Risk: Moderate'],
+    stocks:['RELIANCE','TCS','HDFCBANK','INFY','ICICIBANK','WIPRO','AXISBANK','LTIM','SUNPHARMA','BAJFINANCE','HINDUNILVR','MARUTI','TITAN','NESTLEIND','ASIANPAINT'],
+    allocation:{'Large Cap':50,'Mid Cap':30,'Small Cap':10,'Cash':10}
+  },
+  elite: {
+    id:'elite', name:'Elite', price:499, featured:false,
+    returns:'18–24% p.a. estimated', min:499,
+    features:['30+ premium stocks + ETFs','Daily AI rebalancing','Dedicated relationship manager','Real-time alerts','F&O strategies','IPO access','Tax harvesting','Risk: Aggressive'],
+    stocks:['RELIANCE','TCS','HDFCBANK','INFY','ICICIBANK','WIPRO','AXISBANK','LTIM','SUNPHARMA','BAJFINANCE','HINDUNILVR','MARUTI','TITAN','NESTLEIND','ASIANPAINT','ULTRACEMCO','KOTAKBANK','SBIN','M&M','POWERGRID'],
+    allocation:{'Large Cap':40,'Mid Cap':30,'Small Cap':20,'ETF':10}
+  }
+};
+
+const STOCKS_DATA = [
+  {sym:'RELIANCE',name:'Reliance Industries',sector:'Energy',buy:2450,ltp:2680,units:3},
+  {sym:'TCS',name:'Tata Consultancy',sector:'IT',buy:3200,ltp:3580,units:2},
+  {sym:'HDFCBANK',name:'HDFC Bank',sector:'Banking',buy:1550,ltp:1620,units:5},
+  {sym:'INFY',name:'Infosys',sector:'IT',buy:1480,ltp:1390,units:4},
+  {sym:'ICICIBANK',name:'ICICI Bank',sector:'Banking',buy:980,ltp:1120,units:6},
+  {sym:'WIPRO',name:'Wipro Ltd',sector:'IT',buy:430,ltp:460,units:10},
+  {sym:'AXISBANK',name:'Axis Bank',sector:'Banking',buy:1050,ltp:1140,units:4},
+  {sym:'SUNPHARMA',name:'Sun Pharma',sector:'Pharma',buy:1100,ltp:1245,units:3},
+  {sym:'BAJFINANCE',name:'Bajaj Finance',sector:'NBFC',buy:7200,ltp:6950,units:1},
+  {sym:'MARUTI',name:'Maruti Suzuki',sector:'Auto',buy:10500,ltp:11200,units:1},
+];
+
+const TICKERS = [
+  {s:'SENSEX',v:'73,204',c:'+1.2%',up:true},{s:'NIFTY50',v:'22,147',c:'+0.9%',up:true},
+  {s:'RELIANCE',v:'₹2,680',c:'+1.8%',up:true},{s:'TCS',v:'₹3,580',c:'+2.1%',up:true},
+  {s:'HDFCBANK',v:'₹1,620',c:'+0.4%',up:true},{s:'INFY',v:'₹1,390',c:'-0.6%',up:false},
+  {s:'ICICIBANK',v:'₹1,120',c:'+1.4%',up:true},{s:'WIPRO',v:'₹460',c:'+0.7%',up:true},
+  {s:'BAJFINANCE',v:'₹6,950',c:'-0.3%',up:false},{s:'MARUTI',v:'₹11,200',c:'+1.9%',up:true},
+];
+
+let state = {
+  page:'landing', prevPage:'landing', user:null, isAdmin:false,
+  payMethod:'upi', pendingPlan:null, charts:{},
+  users:[
+    {id:1,name:'Aarav Sharma',email:'user@demo.com',pass:'demo123',phone:'+91 98765 43210',plan:'growth',invested:4975,joinDate:'2024-01-15',txns:[
+      {id:'TXN2024011501',date:'2024-01-15',plan:'Growth',amount:235,status:'Success'},
+      {id:'TXN2024021501',date:'2024-02-15',plan:'Growth',amount:235,status:'Success'},
+    ]},
+    {id:2,name:'Priya Patel',email:'priya@demo.com',pass:'demo123',phone:'+91 87654 32109',plan:'elite',invested:9950,joinDate:'2024-02-01',txns:[
+      {id:'TXN2024020101',date:'2024-02-01',plan:'Elite',amount:589,status:'Success'},
+    ]},
+    {id:3,name:'Rohit Verma',email:'rohit@demo.com',pass:'demo123',phone:'+91 76543 21098',plan:'starter',invested:1188,joinDate:'2023-12-01',txns:[
+      {id:'TXN2023120101',date:'2023-12-01',plan:'Starter',amount:117,status:'Success'},
+    ]},
+  ],
+  nextUserId:4
+};
+
+function buildTicker(){
+  const t=document.getElementById('ticker');
+  const items=[...TICKERS,...TICKERS];
+  t.innerHTML=items.map(i=>`<div class="ticker-item"><span class="ticker-name">${i.s}</span><span style="font-weight:600">${i.v}</span><span style="color:${i.up?'#34D399':'#FCA5A5'}">${i.c}</span></div>`).join('');
+}
+
+function buildPlanCards(containerId,showBtn=true){
+  const el=document.getElementById(containerId);
+  el.innerHTML=Object.values(PLANS).map(p=>`
+    <div class="plan-card${p.featured?' featured':''}">
+      ${p.featured?'<div class="plan-badge">⭐ Most Popular</div>':''}
+      <div class="plan-name">${p.name} Portfolio</div>
+      <div class="plan-price"><sup>₹</sup>${p.price}<span style="font-size:16px;color:var(--text3)">/month</span></div>
+      <div class="plan-period">Min. investment ₹${p.price} | Auto-SIP</div>
+      <div class="plan-returns">Estimated Returns: <strong>${p.returns}</strong></div>
+      <ul class="plan-features">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+      ${showBtn?`<button class="invest-now-btn" onclick="selectPlan('${p.id}')">Invest Now →</button>`:''}
+    </div>
+  `).join('');
+}
+
+function selectPlan(planId){
+  state.pendingPlan=planId;
+  if(!state.user){showPage('signup');document.getElementById('reg-plan').value=planId;return;}
+  showPage('payment');
+}
+
+function showPage(pg){
+  state.prevPage=state.page;
+  document.querySelectorAll('[id^="pg-"]').forEach(el=>el.classList.add('hidden'));
+  document.getElementById('pg-'+pg).classList.remove('hidden');
+  state.page=pg;
+  updateNav();
+  if(pg==='payment')renderPaymentPage();
+  if(pg==='dashboard')renderDashboard();
+  if(pg==='admin')renderAdmin();
+  window.scrollTo(0,0);
+}
+function goBack(){showPage(state.prevPage||'landing');}
+function showAdminLogin(){showPage('admin-login');}
+
+function updateNav(){
+  const na=document.getElementById('nav-actions');
+  if(state.user&&!state.isAdmin){
+    na.innerHTML=`<span style="font-size:14px;color:var(--text2)">${state.user.name}</span><span class="badge badge-gold">${PLANS[state.user.plan].name}</span><button class="btn btn-gold" onclick="showPage('dashboard')">Dashboard</button>`;
+  } else if(state.isAdmin){
+    na.innerHTML=`<span class="badge badge-gold">Admin</span><button class="btn btn-gold" onclick="showPage('admin')">Admin Panel</button>`;
+  } else {
+    na.innerHTML=`<button class="btn btn-ghost" onclick="showPage('login')">Login</button><button class="btn btn-gold" onclick="showPage('signup')">Get Started</button>`;
+  }
+}
+
+function doLogin(){
+  const em=document.getElementById('login-email').value.trim();
+  const pw=document.getElementById('login-pass').value;
+  const err=document.getElementById('login-error');
+  const u=state.users.find(x=>x.email===em&&x.pass===pw);
+  if(!u){err.textContent='Invalid email or password';err.classList.remove('hidden');return;}
+  err.classList.add('hidden');
+  state.user=u;state.isAdmin=false;
+  showNotif('Welcome back, '+u.name+'!');
+  showPage('dashboard');
+}
+
+function doRegister(){
+  const name=document.getElementById('reg-name').value.trim();
+  const phone=document.getElementById('reg-phone').value.trim();
+  const email=document.getElementById('reg-email').value.trim();
+  const pass=document.getElementById('reg-pass').value;
+  const plan=document.getElementById('reg-plan').value;
+  const err=document.getElementById('reg-error');
+  if(!name||!email||!pass||!phone){err.textContent='Please fill all fields';err.classList.remove('hidden');return;}
+  if(state.users.find(u=>u.email===email)){err.textContent='Email already registered';err.classList.remove('hidden');return;}
+  const nu={id:state.nextUserId++,name,email,pass,phone,plan,invested:0,joinDate:new Date().toISOString().split('T')[0],txns:[]};
+  state.users.push(nu);state.user=nu;state.isAdmin=false;
+  err.classList.add('hidden');
+  state.pendingPlan=plan;
+  showPage('payment');
+}
+
+function doAdminLogin(){
+  const em=document.getElementById('admin-email').value.trim();
+  const pw=document.getElementById('admin-pass').value;
+  const err=document.getElementById('admin-error');
+  if(em==='admin@bullseye.in'&&pw==='admin123'){
+    state.isAdmin=true;state.user=null;
+    err.classList.add('hidden');showNotif('Admin access granted');showPage('admin');
+  } else {
+    err.textContent='Invalid admin credentials';err.classList.remove('hidden');
+  }
+}
+
+function doLogout(){
+  state.user=null;state.isAdmin=false;
+  Object.values(state.charts).forEach(c=>{try{c.destroy();}catch(e){}});
+  state.charts={};
+  updateNav();showPage('landing');showNotif('Logged out successfully');
+}
+
+function selectPayMethod(m){
+  state.payMethod=m;
+  ['upi','card','netbank','wallet'].forEach(x=>{
+    document.getElementById('pm-'+x).classList.remove('active');
+    document.getElementById('pay-'+x+'-section').classList.add('hidden');
+  });
+  document.getElementById('pm-'+m).classList.add('active');
+  document.getElementById('pay-'+m+'-section').classList.remove('hidden');
+}
+function verifyUPI(){
+  const v=document.getElementById('upi-id').value;
+  if(v.includes('@')){document.getElementById('upi-verified').classList.remove('hidden');showNotif('UPI ID verified!');}
+  else{showNotif('Enter valid UPI ID (e.g. name@upi)');}
+}
+function formatCard(el){
+  let v=el.value.replace(/\D/g,'').substring(0,16);
+  el.value=v.replace(/(.{4})/g,'$1 ').trim();
+}
+
+function renderPaymentPage(){
+  const planId=state.pendingPlan||'growth';
+  const plan=PLANS[planId];
+  const el=document.getElementById('payment-summary');
+  el.innerHTML=`
+    <div class="plan-summary-row"><span>Plan</span><span>${plan.name} Portfolio</span></div>
+    <div class="plan-summary-row"><span>Monthly SIP</span><span>₹${plan.price}</span></div>
+    <div class="plan-summary-row"><span>GST (18%)</span><span>₹${(plan.price*0.18).toFixed(0)}</span></div>
+    <div class="plan-summary-row"><span>Processing Fee</span><span>₹0</span></div>
+    <div class="plan-summary-row"><span>Total Payable</span><span>₹${Math.round(plan.price*1.18)}</span></div>
+  `;
+  document.getElementById('pay-amount').textContent=Math.round(plan.price*1.18);
+}
+
+function processPayment(){
+  const planId=state.pendingPlan||'growth';
+  const plan=PLANS[planId];
+  const err=document.getElementById('pay-error');
+  if(state.payMethod==='upi'&&!document.getElementById('upi-id').value.includes('@')){
+    err.textContent='Please enter and verify a valid UPI ID';err.classList.remove('hidden');return;
+  }
+  err.classList.add('hidden');
+  document.getElementById('proc-plan-name').textContent=plan.name+' Portfolio — ₹'+Math.round(plan.price*1.18);
+  showPage('processing');
+  setTimeout(()=>{
+    const txnId='TXN'+Date.now().toString().slice(-10);
+    if(state.user){
+      state.user.plan=planId;
+      state.user.invested+=Math.round(plan.price*1.18);
+      state.user.txns.push({id:txnId,date:new Date().toISOString().split('T')[0],plan:plan.name,amount:Math.round(plan.price*1.18),status:'Success'});
+    }
+    document.getElementById('txn-id').textContent=txnId;
+    document.getElementById('success-details').innerHTML=`
+      <div style="font-size:13px;display:grid;gap:8px">
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--text3)">Plan Activated</span><span style="color:#34D399">${plan.name}</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--text3)">Amount Paid</span><span>₹${Math.round(plan.price*1.18)}</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--text3)">Stocks in Portfolio</span><span>${plan.stocks.length}</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--text3)">Est. Annual Return</span><span style="color:#34D399">${plan.returns}</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--text3)">Next SIP Date</span><span>${getNextSIPDate()}</span></div>
+      </div>
+    `;
+    showPage('pay-success');
+  },2800);
+}
+
+function getNextSIPDate(){
+  const d=new Date();d.setMonth(d.getMonth()+1);
+  return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+}
+
+function renderDashboard(){
+  if(!state.user)return;
+  const u=state.user;
+  const plan=PLANS[u.plan];
+  document.getElementById('dash-greeting').textContent='Welcome Back, '+u.name.split(' ')[0]+'! 👋';
+  document.getElementById('dash-plan-badge').innerHTML=`Active Plan: <span style="color:var(--gold-light);font-weight:600">${plan.name} Portfolio</span> &nbsp;|&nbsp; Member since ${u.joinDate}`;
+  const invested=u.invested||plan.price*3;
+  const currentVal=Math.round(invested*1.148);
+  const pnl=currentVal-invested;
+  const pct=(pnl/invested*100).toFixed(1);
+  document.getElementById('dash-metrics').innerHTML=`
+    <div class="metric-card"><div class="metric-label">Total Invested</div><div class="metric-value">₹${invested.toLocaleString('en-IN')}</div><div class="metric-change up">↑ Active SIP</div></div>
+    <div class="metric-card"><div class="metric-label">Current Value</div><div class="metric-value" style="color:#34D399">₹${currentVal.toLocaleString('en-IN')}</div><div class="metric-change up">↑ Live</div></div>
+    <div class="metric-card"><div class="metric-label">Total P&L</div><div class="metric-value" style="color:${pnl>=0?'#34D399':'#FCA5A5'}">₹${Math.abs(pnl).toLocaleString('en-IN')}</div><div class="metric-change ${pnl>=0?'up':'down'}">${pnl>=0?'↑':'-'}${pct}%</div></div>
+    <div class="metric-card"><div class="metric-label">Holdings</div><div class="metric-value">${plan.stocks.length}</div><div class="metric-change">Stocks</div></div>
+  `;
+  setTimeout(()=>{renderDonut(plan);renderPerfChart(plan);},100);
+  renderHoldings(plan);
+  renderTxnHistory(u);
+}
+
+function renderDonut(plan){
+  const ctx=document.getElementById('donut-chart');
+  if(!ctx)return;
+  if(state.charts.donut)state.charts.donut.destroy();
+  const labels=Object.keys(plan.allocation);
+  const data=Object.values(plan.allocation);
+  const colors=['#D4A017','#F5C842','#10B981','#60A5FA','#A78BFA'];
+  state.charts.donut=new Chart(ctx.getContext('2d'),{type:'doughnut',data:{labels,datasets:[{data,backgroundColor:colors.slice(0,labels.length),borderWidth:2,borderColor:'#1A2E45'}]},options:{plugins:{legend:{display:false}},cutout:'65%',maintainAspectRatio:true}});
+  const leg=document.getElementById('donut-legend');
+  leg.innerHTML=labels.map((l,i)=>`<div class="donut-legend-item"><div class="donut-dot" style="background:${colors[i]}"></div><span style="color:var(--text2)">${l}</span><span style="margin-left:auto;font-weight:600">${data[i]}%</span></div>`).join('');
+}
+
+function renderPerfChart(plan){
+  const ctx=document.getElementById('perf-chart');
+  if(!ctx)return;
+  if(state.charts.perf)state.charts.perf.destroy();
+  const months=['Oct','Nov','Dec','Jan','Feb','Mar'];
+  const vals=months.map((_,i)=>Math.round(100+i*2.2+(Math.random()*3-1)));
+  state.charts.perf=new Chart(ctx.getContext('2d'),{type:'line',data:{labels:months,datasets:[{label:'Portfolio Index',data:vals,borderColor:'#D4A017',backgroundColor:'rgba(212,160,23,0.08)',tension:0.4,fill:true,pointRadius:4,pointBackgroundColor:'#D4A017'}]},options:{plugins:{legend:{labels:{color:'#B8C8D8',font:{size:12}}}},scales:{y:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#7A90A4'}},x:{grid:{display:false},ticks:{color:'#7A90A4'}}},maintainAspectRatio:false}});
+}
+
+function renderHoldings(plan){
+  const stocks=STOCKS_DATA.slice(0,Math.min(plan.stocks.length,STOCKS_DATA.length));
+  const tbody=document.getElementById('holdings-tbody');
+  tbody.innerHTML=stocks.map(s=>{
+    const pnl=((s.ltp-s.buy)*s.units);
+    const ret=((s.ltp-s.buy)/s.buy*100).toFixed(1);
+    const cls=pnl>=0?'up-cell':'down-cell';
+    return `<tr>
+      <td><strong>${s.sym}</strong><br/><span style="color:var(--text3);font-size:11px">${s.name}</span></td>
+      <td><span class="badge" style="background:rgba(255,255,255,0.06);color:var(--text2)">${s.sector}</span></td>
+      <td>${s.units}</td>
+      <td>₹${s.buy.toLocaleString('en-IN')}</td>
+      <td>₹${s.ltp.toLocaleString('en-IN')}</td>
+      <td class="${cls}">₹${Math.abs(pnl).toLocaleString('en-IN')} ${pnl>=0?'↑':'↓'}</td>
+      <td class="${cls}">${pnl>=0?'+':''}${ret}%</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderTxnHistory(u){
+  const el=document.getElementById('txn-history');
+  if(!u.txns||!u.txns.length){el.innerHTML='<p style="color:var(--text3);text-align:center;padding:20px">No transactions yet</p>';return;}
+  el.innerHTML=u.txns.map(t=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--card2);border-radius:8px;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+      <div><div style="font-weight:600;font-size:14px">${t.plan} Plan Investment</div><div style="color:var(--text3);font-size:12px">${t.id} • ${t.date}</div></div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <span style="font-weight:700;color:var(--gold-light)">₹${t.amount.toLocaleString('en-IN')}</span>
+        <span class="badge badge-green">✓ ${t.status}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function switchDashTab(btn,tab){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['portfolio','holdings','transactions'].forEach(t=>{
+    document.getElementById('dash-tab-'+t).classList.toggle('hidden',t!==tab);
+  });
+}
+
+function switchAdminTab(btn,tab){
+  document.querySelectorAll('.admin-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['users','plans','txns','settings'].forEach(t=>{
+    document.getElementById('adm-tab-'+t).classList.toggle('hidden',t!==tab);
+  });
+  if(tab==='plans')setTimeout(renderAdminPlanChart,100);
+}
+
+function renderAdmin(){
+  const totalRev=state.users.reduce((a,u)=>a+PLANS[u.plan].price,0);
+  const totalInvested=state.users.reduce((a,u)=>a+(u.invested||PLANS[u.plan].price*3),0);
+  document.getElementById('adm-users').textContent=state.users.length;
+  document.getElementById('adm-rev').textContent='₹'+totalRev.toLocaleString('en-IN');
+  document.getElementById('adm-plans').textContent=[...new Set(state.users.map(u=>u.plan))].length;
+  document.getElementById('adm-invested').textContent='₹'+totalInvested.toLocaleString('en-IN');
+  renderAdminUsers();
+  renderAdminTxns();
+}
+
+function renderAdminUsers(){
+  const el=document.getElementById('admin-users-list');
+  el.innerHTML=state.users.map(u=>{
+    const plan=PLANS[u.plan];
+    const invested=u.invested||plan.price*3;
+    const curr=Math.round(invested*1.148);
+    return `<div class="user-row">
+      <div class="user-avatar">${u.name.charAt(0)}</div>
+      <div class="user-info"><div class="user-name">${u.name}</div><div class="user-email">${u.email} • ${u.phone}</div></div>
+      <span class="badge badge-gold">${plan.name}</span>
+      <div class="user-stats">
+        <div class="user-stat"><div class="user-stat-val">₹${invested.toLocaleString('en-IN')}</div><div class="user-stat-lbl">Invested</div></div>
+        <div class="user-stat"><div class="user-stat-val" style="color:#34D399">₹${curr.toLocaleString('en-IN')}</div><div class="user-stat-lbl">Current</div></div>
+        <div class="user-stat"><div class="user-stat-val">${u.txns?u.txns.length:0}</div><div class="user-stat-lbl">Txns</div></div>
+      </div>
+      <span class="badge badge-green">Active</span>
+    </div>`;
+  }).join('');
+}
+
+function renderAdminTxns(){
+  const el=document.getElementById('admin-txns-list');
+  const allTxns=state.users.flatMap(u=>u.txns.map(t=>({...t,userName:u.name,userEmail:u.email})));
+  if(!allTxns.length){el.innerHTML='<p style="color:var(--text3);text-align:center;padding:20px">No transactions yet</p>';return;}
+  el.innerHTML=allTxns.reverse().map(t=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--card2);border-radius:8px;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+      <div><div style="font-weight:600;font-size:14px">${t.userName}</div><div style="color:var(--text3);font-size:12px">${t.userEmail} • ${t.id} • ${t.date}</div></div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <span style="font-size:13px;color:var(--text2)">${t.plan} Plan</span>
+        <span style="font-weight:700;color:var(--gold-light)">₹${t.amount}</span>
+        <span class="badge badge-green">✓ ${t.status}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderAdminPlanChart(){
+  const ctx=document.getElementById('admin-plan-chart');
+  if(!ctx)return;
+  if(state.charts.adminPlan)state.charts.adminPlan.destroy();
+  const counts={starter:0,growth:0,elite:0};
+  state.users.forEach(u=>counts[u.plan]++);
+  state.charts.adminPlan=new Chart(ctx.getContext('2d'),{type:'bar',data:{labels:['Starter (₹99)','Growth (₹199)','Elite (₹499)'],datasets:[{label:'Users',data:Object.values(counts),backgroundColor:['#888','#D4A017','#A78BFA'],borderRadius:6}]},options:{plugins:{legend:{display:false}},scales:{y:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#7A90A4'}},x:{grid:{display:false},ticks:{color:'#7A90A4'}}},maintainAspectRatio:false}});
+}
+
+function showNotif(msg){
+  const el=document.getElementById('notif');
+  el.textContent=msg;el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),3200);
+}
+
+// INIT
+buildTicker();
+buildPlanCards('landing-plans');
+buildPlanCards('full-plans');
+</script>
+</body>
+</html>
